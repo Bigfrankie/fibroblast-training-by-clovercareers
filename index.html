@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fibroblast Training — Skin Tightening Services</title>
+  <meta name="description" content="Hands-on fibroblast skin tightening training + Business Blueprint. Learn, get certified, and launch a lucrative aesthetics business." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/clover.png" width="64" height="64"/>
+
+  <style>
+    :root{
+      --accent:#43ce47; /* purple */
+      accent-2:#e4ffb3;  /* red */
+      --muted:#d2d4d2c7;
+      --bg:#d6e4b0;
+      --card:#c1d6c6;
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:linear-gradient(180deg,#6c7357 0%, #6f7658 60%);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:#cfe7ff;padding:8px 12px;border-radius:8px}
+    .btn{background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;border:none;cursor:pointer}
+    .hero{display:grid;grid-template-columns:1fr 440px;gap:32px;align-items:center;padding:36px 0}
+    .eyebrow{color:var(--accent-2);font-weight:700}
+    h1{font-size:34px;margin:8px 0 12px;line-height:1.05}
+    p.lead{color:#cfe7ff;opacity:0.95;margin-bottom:18px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .secondary{background:#43ce47;border:2px solid rgba(255,255,255,0.06);color:#fff;padding:10px 14px;border-radius:10px}
+
+    /* Card */
+    .card{background:linear-gradient(180deg, rgba(211, 209, 162, 0.02), rgba(229, 246, 118, 0.01));padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.6);color:#eaf4ff}
+    .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .stat{background:var(--glass);padding:10px;border-radius:10px;min-width:110px;text-align:center}
+    .stat strong{display:block;font-size:18px}
+
+    /* Sections */
+    section{padding:36px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .services table{width:100%;border-collapse:collapse;color:#dff2ff}
+    table td, table th{padding:10px;border-bottom:1px dashed rgba(255,255,255,0.03);}
+    .pricing{display:flex;gap:18px;flex-wrap:wrap}
+    .price-card{flex:1;min-width:220px;padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);text-align:center}
+
+    /* testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .testimonial{padding:16px;background:rgba(255,255,255,0.02);border-radius:12px}
+
+    footer{padding:28px 0;color:#a7b8d6}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid-3{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+    }
+
+    .btn {
+  background-color: #38ec35;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: smalls;
+  display: inline-block;
+}
+
+.btn:hover {
+  background-color: #ffffff;
+  color: #38ff35;
+}
+
+/* Before/After Carousel */
+.ba-carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.ba-slide {
+  display: none;
+  position: relative;
+  transition: opacity 0.5s ease;
+}
+.ba-slide.active {
+  display: block;
+}
+
+.ba-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 300px;
+}
+
+.ba-before,
+.ba-after {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.ba-after {
+  width: 50%;
+  overflow: hidden;
+  transition: width 0.25s ease;
+}
+
+.slider-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: linear-gradient(180deg,#fff8,#fff3);
+  transform: translateX(-50%);
+}
+
+.ba-prev,
+.ba-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 5;
+}
+.ba-prev:hover,
+.ba-next:hover {
+  background: rgba(255,255,255,0.35);
+}
+.ba-prev { left: 10px; }
+.ba-next { right: 10px; }
+
+    /* before/after slider */
+    .ba-wrap{position:relative;border-radius:12px;overflow:hidden}
+    .ba-before{background:url('https://via.placeholder.com/800x500?text=Before') center/cover;height:300px;color:#414141;}
+    .ba-after{background:url('https://via.placeholder.com/800x500?text=After') center/cover;height:300px;position:absolute;left:0;top:0;right:0;bottom:0;width:50%;overflow:hidden}
+    .slider-handle{position:absolute;left:50%;top:0;bottom:0;width:4px;background:transparent(180deg,rgba(0, 0, 0, 0),rgba(255, 255, 255, 0));transform:translateX(-50%);}
+
+    /* form */
+    .form-inline{display:flex;gap:8px}
+    .form-inline label{flex:none;color:#ffffffc3;font-size:13px}                    
+    .form-inline input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(249, 239, 239, 0.542);background:transparent;color:#fff}
+    .small{font-size:15px;color:#e0e0e0c3}
+
+/*socialmedia*/
+    .social-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+/* Brand Colors */
+.facebook { background-color: #1877f2; }
+.instagram { 
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, 
+  #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+.tiktok { background-color: #010101; }
+.twitter { background-color: #1DA1F2; }
+
+/* Hover Effects */
+.social-links a:hover {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+.blueprint{
+  color: #fff8de;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><a href="clover.html">
+  <img src="images/clover2.png" alt="Our Logo" style="width:120px; height:auto;">
+</a></div>
+            <div ><!-- cl --></div> 
+            <div ><!-- cl --></div> 
+            <div ><!-- cl --></div> 
+
+        <div>
+          <div style="font-weight:800">Clover Careers</div>
+          <div class="small"> Fibroblast Training • Skin Tightening • Business Blueprint • Certification</div>
+        </div>
+      </div>
+      <nav>
+        
+        <a href="#why">Why</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Success</a>
+        <button class="btn" onclick="scrollToSection('pricing')">Enroll Now</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Limited Seats — Next Class: <strong>Register Now</strong></div>
+          <h1>Build a 6‑Figure Career Helping People Look and Feel Their Best</h1>
+          <p class="lead">Hands-on fibroblast skin tightening training plus a free $2,500 Business Blueprint — learn clinical skills, get certified, and launch a profitable aesthetics practice.</p>
+          <div class="cta-row">
+            <button class="btn" onclick="scrollToSection('pricing')">Enroll & Claim Discount</button>
+            <button class="secondary" onclick="scrollToSection('contact')">Book a Free Call 📞</button>
+          </div>
+
+          <div style="margin-top:18px" class="card">
+            <div style="font-weight:700">Why this training?</div>
+            <div class="stats">
+              <div class="stat"><small>Market Size</small><strong>$14B+</strong><span class="small">Anti‑aging services (2024)</span></div>
+              <div class="stat"><small>Hands‑On</small><strong>Live Models</strong><span class="small">Work on real clients in training</span></div>
+              <div class="stat"><small>Bonus</small><strong>Business Course</strong><span class="small">$2,500 value — included</span></div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+     
+  <div class="card"><b>Course/Training Video Introduction and Overview</b>
+    <iframe width="408"  height="300" 
+  src="https://www.youtube.com/embed/t02Mn90ET3s"
+  title="YouTube video player"
+  frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen
+  style="border-radius: 20px; overflow: hidden;"></iframe>
+
+
+<br>
+<br>
+    <div align="center" style="margin-bottom:12px;font-weight:700">Before & After Results</div>
+
+    <!-- Carousel Wrapper -->
+    <div class="ba-carousel" id="baCarousel">
+      
+      <div class="ba-slide active">
+        <div class="ba-wrap">
+          <div class="ba-before" style="background-image:url('images/skin\ 1.jpg')">
+            
+          <div align="center"><b>Wrinkle Removal</b> </div></div>
+        </div>
+      </div>
+
+      <div class="ba-slide">
+        <div class="ba-wrap">
+          <div class="ba-before" style="background-image:url('images/Acne\ removal.jpg')">
+          <div align="center"><b>Acne Scar Removal</b> </div></div>
+        </div>
+      </div>
+
+      <div class="ba-slide">
+        <div class="ba-wrap">
+          <div class="ba-before" style="background-image:url('images/skintag.jpg')">
+          <div align="center"><b>Skin Tag Removal</b> </div></div>
+        </div>
+      </div>
+
+       <div class="ba-slide">
+        <div class="ba-wrap">
+          <div class="ba-before" style="background-image:url('images/Strechmarkremoval.jpg')">
+          <div align="center"><b>Strech Marks Treatment</b> </div></div>
+        </div>
+      </div>
+         <div class="ba-slide">
+        <div class="ba-wrap">
+          <div class="ba-before" style="background-image:url('images/facelift.jpg')">
+          <div align="center"><b>Non Surgical facelift</b> </div></div>
+        </div>
+      </div>
+       <div class="ba-slide">
+        <div class="ba-wrap">
+          <div class="ba-before" style="background-image:url('images/body\ tighteninig.jpg')">
+            <br><br>
+          <div align="center"><b>Skin Tightening</b> </div></div>
+        </div>
+      </div>
+       <div class="ba-slide">
+        <div class="ba-wrap">
+          <div class="ba-before" style="background-image:url('images/skin\ resurf.jpg')">
+          <div align="center"><b>Skin Resurfacing</b> </div></div>
+        </div>
+      </div>
+      <!-- Nav Buttons -->
+      <button class="ba-prev">‹</button>
+      <button class="ba-next">›</button>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between;align-items:center">
+      <div class="small">Real student results — swipe or tap arrows</div>
+      <a href="#" class="btn">See More</a>
+      <button class="secondary" onclick="scrollToSection('testimonials')"><b>Success Stories 🗣️</b> </button>
+    </div>
+  </div>
+</aside>
+
+      </section>
+
+      <section id="why">
+        <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+          <div style="flex:1;min-width:320px">
+            <h2>Why Fibroblast & Why Now</h2>
+            <p class="small">Non‑surgical skin tightening and resurfacing is growing fast — clients prefer natural collagen stimulation over repeated injectables. This training positions you to capture premium fees and loyal repeat clients.</p>
+            <ul>
+              <li>Work on live patients during class</li>
+              <li>Comprehensive services: wrinkle removal, face & body tightening, acne scar revision, stretch mark treatment and more</li>
+              <li>Lifetime mentorship and business setup support</li>
+              <li>Live model practice sessions</li>
+              <li>Starter kit & machine training</li>
+              <li>Safety & sanitation protocols</li>
+              <li>Before/after photography guidance</li>
+              <li>Marketing & client acquisition strategies</li>
+              <li>Certification upon completion</li>
+              <li>Fibroblast theory & science</li>
+              <li>Client consultation & assessment</li>
+              <li>Device operation & settings</li>
+              <li>Treatment protocols for face & body</li>
+              <li>Safety & sanitation procedures</li>
+              <li>Managing client expectations</li>
+            </ul>
+          </div>
+
+          <div style="width:360px">
+            <div class="card">
+              <h3 style="margin-top:0">Estimated Earnings (conservative)</h3>
+              <table>
+                <thead></thead>
+                <tbody>
+                  <tr><td>One client for each service</td><td style="text-align:right;font-weight:700">$9,750 / month</td></tr>
+                  <tr><td>2 clients per service</td><td style="text-align:right;font-weight:700">$19,500 / month</td></tr>
+                  <tr><td>4 clients per service</td><td style="text-align:right;font-weight:700">$39,000 / month</td></tr>
+                </tbody>
+              </table>
+              <div class="small" style="margin-top:8px">Figures in the training script; real results vary with location, pricing, and marketing.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="curriculum">
+        <h2>Training Sessions</h2>
+         <p class="small">These are some pictures from our training showing our Students workimg on Live Models and Finally getting their Certifications
+            after a succesful completion of the course.</p> 
+        <div class="grid-3">
+          <div class="card">
+            <h4>Interactive Sessions/Brainstorming</h4>
+            <img src="images/TR1.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+             <img src="images/TR10.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+            <img src="images/TR7.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+            
+          </div>
+          <div class="card">
+            <h4>Hands-On Practice</h4>
+            <img src="images/TR6.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+            <img src="images/TR3.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+            <img src="images/TR5.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+            <img src="images/TR4.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+            <img src="images/TR2.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+           
+           
+          </div>
+          <div class="card"> 
+            <h4>Certification</h4> 
+             <img src="images/TR9.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+             <img src="images/TR8.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;"> 
+            <img src="images/TR11.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+           
+          </div>
+        </div>
+      </section>
+
+      <section id="curriculum">
+        <h2>INSANE BLUEPRINT COURSE BONUS</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h4>Business Blueprint (28 lessons)</h4>
+            <h5 class="blueprint">As an insane bonus and add on to this course. You will also get trained on our Business Blueprint Course valued at $2,500 for FREE, this business blueprint contains 28 comprehensive lessons which will serve as a solid foundation in starting a new business or solidifying your existing business In Business blueprint, you will learn: Business design, name, logo, business structure, creating your booking site, business forms, client's documentation and records, Professional Emails, Business design, insurance, marketing and advertisement, we will teach
+            you how to maximize your modeling calls, getting pictures and reviews from your model. and so much more.</h5>
+            <img src="images/BP1.png" alt="Course bonus" style="width:100%;border-radius:10px;margin-bottom:10px;">
+            <img src="images/BP2.jpg" alt="Course bonus" style="width:100%;border-radius:10px;margin-bottom:10px;">
+          </div>
+          <div class="card">
+            <h4></h4>
+             <img src="images/CO1.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+            
+              <p><b>Module 1: Business Formation & Branding</b> </p>
+                  <strong>17 Lessons</strong> 
+                
+                <ol><li>Introduction Video Module <i class="fa-solid fa-play"></i></li>
+                <li>Lesson 1: Business Name</li>
+                <li>Lesson 2: Business Logo</li>
+                <li>Lesson 3: Business Structure</li>
+                <li>Lesson 4: Business Bank Account</li>
+                <li>Lesson 5: Business Website</li>
+                <li>Lesson 6: Booking Site</li>
+                <li>Lesson 7: Business Location</li> 
+                <li>Lesson 8: Business Phone Number</li> 
+                <li>Lesson 9: Professional E-mail</li>
+                <li>Lesson 10: Business Forms</li>
+                <li>Lesson 11: Client Record & Documentation</li>
+                <li>Lesson 12: Google Set Up</li>
+                <li>Lesson 13: Business Designs</li>
+                <li>Lesson 14: Business Grants & Loans</li>
+                <li>Lesson 15: Business Professionals</li>
+                <li>Lesson 16: Business Insurance</li>
+                </ol>           
+          </div>
+          <div class="card">
+            <h4></h4>
+             <img src="images/CO2.jpg" alt="Fibroblast Training" style="width:100%;border-radius:10px;margin-bottom:10px;">
+           
+
+            <p><b>Module 2: Marketing & Advertisement</b> </p>
+                  <p> 11 Lessons</p>
+            <ol>
+              <li>Introduction Video Module <i class="fa-solid fa-play"></i></li>
+              <li>Lesson 1: Before & After Photos</li>
+              <li>Lesson 2: Building Clientele</li>
+              <li>Lesson 3: Models</li>
+              <li>Lesson 4: Local Advertisement</li>
+              <li>Lesson 5: Social Media Advertisement</li>
+              <li>Lesson 6: Influencer marketing</li>
+              <li>Lesson 7: Email Marketing</li>
+              <li>Lesson 8: Blogging</li>
+              <li>Lesson 9: Budgeting & Financial Planning</li>
+              <li>Lesson 10: Preparing for Tax Season</li>
+            </ol>
+          </div>
+          
+        </div>
+      </section>
+
+
+      <section id="pricing">
+        <div class="pricing">
+           <section id="contact">
+        <h2>Pricing & Options</h2>
+        <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <strong class="blueprint"><h4>The price of the course which include the machine and all tools and supplies kit you will need to service your clients immediately is $9,950. But for a limited time, we have decided to give a huge discount which brings the training to $5,000. But if you sign up now for the next class, we have added an additional layer of discount, our no excuse now discount, which means you will get the course for $4,500 if you sign up for the next class. If you want to take the course only and will like to get your machines and kit separately at a later time machines and tools to start servicing your client. Course only is $3,000 Machine only is $2,000 If you have any question regarding this training, please book a free call with us now. Or send us a DM. Do not procrastinate, sign up now and take advantage of the bonus. Go to the link below now to register for the next class and claim your discount/offer. Please remember that this discount is for a limited time, so if you don’t take action now, your Inaction or delay may be costly, as the price will not remain the same for too long. Book a call with us now if you have any question or go ahead and register for the training now to claim your discount.</h4></strong>
+        </div>
+           
+      </section>
+          <div class="price-card card">
+            <h3>Full Training Package</h3>
+            <div style="font-size:20px;font-weight:800;margin:8px 0">$5,000</div>
+            <div class="small">Includes machine, tools, supplies & Business Blueprint (regular $9,950)</div>
+            <div style="margin-top:12px"><button class="btn">Enroll — Pay $5,000</button></div>
+          </div>
+
+          <div class="price-card card">
+            <h3>Next-Class No‑Excuse Offer</h3>
+            <div style="font-size:20px;font-weight:800;margin:8px 0">$4,500</div>
+            <div class="small">Limited‑time additional discount for the next cohort</div>
+            <div style="margin-top:12px"><button class="btn">Claim $4,500 Offer</button></div>
+          </div>
+
+          <div class="price-card card">
+            <h3>Course Only</h3>
+            <div style="font-size:20px;font-weight:800;margin:8px 0">$3,000</div>
+            <div class="small">Training without machine or kit</div>
+            <div style="margin-top:12px"><button class="btn">Enroll — Course Only</button></div>
+          </div>
+
+        </div>
+        <div style="margin-top:14px;color:var(--muted)">Machine only: $2,000. Flexible payment plans available — book a call to discuss.</div>
+       
+      </section>
+
+      <section id="testimonials">
+        <h2>Student Success Stories</h2>
+        <div class="testimonials">
+          <div class="testimonial card">
+            <div align="center"><img src="images/Elena.jpg" width="80" height="90" style="border-radius:50%"></div>
+            <strong>Elena — San Antonio</strong>
+              <p class="small"> </p>Elena from San Antonio took our course 3 months ago, her business is completely set up, she is working with paid clients now and her calendar is full.
+            </p>
+          </div>
+          <div class="testimonial card">
+            <div align="center"><img src="images/hannah.jpg" width="80" height="90" style="border-radius:50%"></div>
+            <strong>Hannah — Newbee</strong>
+            <p class="small">Here is Hannah, she is new to aesthetics, never done any of these before taking our training/course, she already has her calendar full for skin tightening clients.</p>
+          </div>
+          <div class="testimonial card">
+            <div align="center"><img src="images/bjot.jpg" width="80" height="90" style="border-radius:50%"></div>
+            <strong>Bjot — Atlanta </strong>
+            <p class="small">Bjot after her paid course on face contouring 3 months ago. Look at that freedom, now she has the freedom of time to take care of her 8 months old baby and go on vacation whenever she wants.</p>
+          </div>
+          <div class="testimonial card">
+            <div align="center"><img src="images/nikky.jpg" width="80" height="90" style="border-radius:50%"></div>
+            <strong>Nikky — Chicago</strong>
+            <p class="small">meet Nicky From Chicago,3 months ago she came to Us confused, but now She has set up Her own place and now about $400 to $4,000 additional income
+            per month for non-surgical face lift.</p>
+          </div>
+          <div class="testimonial card">
+             <div align="center"><img src="images/christiana.jpg" width="80" height="90" style="border-radius:50%"></div>
+            <strong>Christiana — Georgia</strong>
+            <p class="small">Here is Christiana, she flew in all the way from Georgia to take this course 1 month ago, she already got 3 paid client one paid her for full face $1,650 for skin tightening on face, another paid for acne scar removal, $650 per session, and she is just getting started.</p>
+          </div>
+          <div class="testimonial card">
+            <div align="center"><img src="images/ruby.jpg" width="80" height="90" style="border-radius:50%"></div>
+            <strong>Ruby — Ex‑Corporate</strong>
+            <p class="small">And here is another student Ruby, that is tired of the corporate world, has been trying to set up her business, wanted to join the aesthetics business but was completely overwhelmed, she took our training last month, she already got her paid client and was celebrating getting her own office studio space.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="support">
+        <h2>Lifetime Support & Studio Access</h2>
+        <p class="small">If you're in Texas, we offer free reserved parking and access to our Texas Medical Center studio to service your first paid client. Lifetime mentorship included.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Questions? Book a Free Call</h2>
+        <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <form style="flex:1;min-width:260px" onsubmit="event.preventDefault();alert('Thanks — we will reach out to schedule your free call.');">
+            <label class="small">Full name<input required placeholder="Full name" style="width:100%;margin-top:8px;padding:12px;border-radius:10px;background:transparent;border:1px solid #16161665;color:#fff"/></label>
+            <label class="small" style="display:block;margin-top:8px">Email<input required placeholder="Email address" style="width:100%;margin-top:8px;padding:12px;border-radius:10px;background:transparent;border:1px solid #16161665;color:#fff"/></label>
+            <label class="small" style="display:block;margin-top:8px">Phone (optional)<input placeholder="Phone number" style="width:100%;margin-top:8px;padding:12px;border-radius:10px;background:transparent;border:1px solid #16161672;color:#ffffff"/></label>
+            <div style="margin-top:12px"><button class="btn">Book Free Call</button></div>
+          </form>
+
+          <div style="flex:1;min-width:260px">
+            <div class="small">Prefer DMs? Send us a message on Instagram or use the chat widget to the bottom-right.</div>
+            <div style="margin-top:12px"><strong>Support included:</strong>
+              <ul class="small">
+                <li>Consent & medical history templates</li>
+                <li>Before/after images for your marketing</li>
+                <li>Lifetime contact for technical questions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <!-- Include Font Awesome (in <head> or before closing </body> 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <!-- Social Media Section -->
+ <div align = "center" style="font-weight:650;color:#ffffffc3">Follow us on Our Socials For More Updates:</div>
+<div class="social-links" >  
+  <a href="https://web.facebook.com/theclovercareers" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
+  <a href="https://www.instagram.com/clovercareers" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+</div>
+<br>
+<br>
+<br>
+<br>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>© <strong>Clover Careers</strong> — 2025 All rights reserved</div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a class="small" href="#privacy">Privacy</a>
+          <a class="small" href="#terms">Terms</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+<script>
+ // smooth scroll
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return window.scrollTo({top:0,behavior:'smooth'});
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+  // Before/After Slider + Carousel
+  (function(){
+    const carousel = document.getElementById('baCarousel');
+    if(!carousel) return;
+    const slides = carousel.querySelectorAll('.ba-slide');
+    let current = 0;
+
+    // handle slide navigation
+    function showSlide(i){
+      slides[current].classList.remove('active');
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add('active');
+    }
+
+    carousel.querySelector('.ba-prev').addEventListener('click', ()=> showSlide(current - 1));
+    carousel.querySelector('.ba-next').addEventListener('click', ()=> showSlide(current + 1));
+
+    // allow swiping
+    let startX = 0;
+    carousel.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+    carousel.addEventListener('touchend', e => {
+      const endX = e.changedTouches[0].clientX;
+      if(endX - startX > 50) showSlide(current - 1);
+      else if(startX - endX > 50) showSlide(current + 1);
+    });
+
+    // handle draggable before/after bar
+    slides.forEach(slide => {
+      const wrap = slide.querySelector('.ba-wrap');
+      const after = slide.querySelector('.ba-after');
+      const handle = slide.querySelector('.slider-handle');
+      let active = false;
+      function setPos(x){
+        const rect = wrap.getBoundingClientRect();
+        let pct = (x - rect.left) / rect.width;
+        pct = Math.max(0, Math.min(1, pct));
+        after.style.width = (pct*100|0) + '%';
+        handle.style.left = (pct*100|0) + '%';
+      }
+      handle.addEventListener('pointerdown', ()=> active = true);
+      window.addEventListener('pointerup', ()=> active = false);
+      window.addEventListener('pointermove', e => { if(active) setPos(e.clientX); });
+      wrap.addEventListener('click', e => setPos(e.clientX));
+    });
+  })();
+</script>
+
+</body>
+</html>
